@@ -59,17 +59,19 @@ The protocol manipulates these slots directly through the state database (`GetSt
 
 For every transaction executed at a block where the Aria fork is not yet active:
 
-* **Purchase** — `gasLimit x gasPrice` (plus the blob fee `blobGas x blobGasFeeCap` for blob transactions) is deducted from the sender's DAI balance before execution.
-* **Refund** — after execution, `remainingGas x gasPrice` is credited back to the sender's DAI balance.
+* **Purchase** — `gasLimit x gasPrice` is deducted from the sender's DAI balance before execution. For blob transactions the blob fee `blobGas x blobBaseFee`, priced at the block's blob base fee, is deducted at the same time.
+* **Refund** — after execution, `remainingGas x gasPrice` is credited back to the sender's DAI balance. The blob fee is charged at its final price upfront and is not refunded.
 * **Native value** — `msg.value` continues to be paid from and validated against the sender's native balance, independently of fee accounting.
+
+`blobGasFeeCap` only bounds the upfront balance check (see 4.3) and is never deducted. The difference between `blobGas x blobGasFeeCap` and the blob fee actually charged therefore stays in the sender's DAI balance throughout the transaction and is visible to contracts reading that balance during execution.
 
 ### 4.3 Transaction Validity
 
-The upfront DAI balance check covers `gasLimit x gasFeeCap` (plus the blob fee where applicable). Because a transaction calling `DAI.transfer(to, amount)` spends the same asset that pays for gas, the decoded `amount` is added to the required balance when the transaction's recipient is the DAI contract. The transaction pool applies the same rule (`gas x gasPrice + DAI transfer amount`) when admitting transactions, and `eth_estimateGas` permits transferring the full native balance since none of it is reserved for fees.
+The upfront DAI balance check covers `gasLimit x gasFeeCap`, plus `blobGas x blobGasFeeCap` for blob transactions. Because a transaction calling `DAI.transfer(to, amount)` spends the same asset that pays for gas, the decoded `amount` is added to the required balance when the transaction's recipient is the DAI contract. The transaction pool applies the same rule (`gasLimit x gasFeeCap + blobGas x blobGasFeeCap + DAI transfer amount`) when admitting transactions, and `eth_estimateGas` permits transferring the full native balance since none of it is reserved for fees.
 
 ### 4.4 Fee Distribution
 
-As in BSC, priority fees are not paid to the coinbase directly. `gasUsed x effectiveTip`, together with the blob fee, is credited — in DAI — to the system address:
+As in BSC, priority fees are not paid to the coinbase directly. `gasUsed x effectiveTip`, together with the blob fee `blobGas x blobBaseFee`, is credited — in DAI — to the system address:
 
 ```
 0xffffFFFfFFffffffffffffffFfFFFfffFFFfFFfE
