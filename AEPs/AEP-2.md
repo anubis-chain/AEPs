@@ -1,0 +1,86 @@
+<pre>
+  AEP: 2
+  Title: Hardfork Meta-Osaka/Mendel
+  Status: Candidate
+  Type: Information
+  Created: 2026-11-20
+  Description: BEPs included in the Osaka/Mendel Anubis network upgrade.
+</pre>
+
+# AEP-2: Hardfork Meta-Osaka/Mendel
+
+- [AEP-2: Hardfork Meta-Osaka/Mendel](#aep-2-hardfork-meta-osakamendel)
+  - [1. Summary](#1-summary)
+  - [2. Specification](#2-specification)
+    - [BEPs Scheduled for Inclusion](#beps-scheduled-for-inclusion)
+      - [BEPs need hard fork](#beps-need-hard-fork)
+      - [BEPs without hard fork](#beps-without-hard-fork)
+      - [Rejected EIPs defined in Fusaka](#rejected-eips-defined-in-fusaka)
+  - [3. Rationale](#3-rationale)
+  - [4. Security Considerations](#4-security-considerations)
+  - [5. Copyright](#5-copyright)
+
+
+## 1. Summary
+
+This Meta AEP lists the BEPs formally Scheduled for Inclusion in the Osaka/Mendel network upgrade.
+
+This AEP is adopted from [BEP-658](https://github.com/bnb-chain/BEPs/blob/master/BEPs/BEP-658.md).
+
+## 2. Specification
+
+The Mendel network upgrade comprises a total of 9 BEPs. Out of the 13 EIPs introduced in Ethereum's Fusaka scope, Anubis has adopted 7 EIPs (6 requiring a hard fork and 1 as a client-side RPC update) while rejecting the remaining 6 EIPs due to architectural differences. Furthermore, the upgrade includes two enhancements inherited from BSC that are not part of Fusaka: BEP-657, which limits blob transaction inclusion by block number, and BEP-648, designed to reduce latency for Fast Finality.
+
+### BEPs Scheduled for Inclusion
+
+#### BEPs need hard fork
+
+* [BEP-651](https://github.com/bnb-chain/BEPs/blob/master/BEPs/BEP-651.md): Implement EIP-7823 Set upper bounds for MODEXP
+    * follow the raw specification in [EIP-7823](https://github.com/ethereum/EIPs/blob/master/EIPS/eip-7823.md)
+* [BEP-652](https://github.com/bnb-chain/BEPs/blob/master/BEPs/BEP-652.md): Implement EIP-7825 Transaction Gas Limit Cap
+    * follow the raw specification in [EIP-7825](https://github.com/ethereum/EIPs/blob/master/EIPS/eip-7825.md)
+* [BEP-653](https://github.com/bnb-chain/BEPs/blob/master/BEPs/BEP-653.md): Implement EIP-7883 ModExp Gas Cost Increase
+    * follow the raw specification in [EIP-7883](https://github.com/ethereum/EIPs/blob/master/EIPS/eip-7883.md)
+* [BEP-654](https://github.com/bnb-chain/BEPs/blob/master/BEPs/BEP-654.md): Implement EIP-7939 Count Leading Zeros (CLZ) Opcode
+    * follow the raw specification in [EIP-7939](https://github.com/ethereum/EIPs/blob/master/EIPS/eip-7939.md)
+* [BEP-655](https://github.com/bnb-chain/BEPs/blob/master/BEPs/BEP-655.md): Implement EIP-7934 RLP Execution Block Size Limit
+    * there is no beacon client in Anubis, so just limit RLP Execution Block Size to 8M to by following the raw specification in [EIP-7934](https://github.com/ethereum/EIPs/blob/master/EIPS/eip-7934.md)
+* [BEP-657](https://github.com/bnb-chain/BEPs/blob/master/BEPs/BEP-657.md): Limit Blob Transaction Inclusion by Block Number
+    * inherited from BSC, not part of Fusaka
+* [BEP-659](https://github.com/bnb-chain/BEPs/blob/master/BEPs/BEP-659.md): Implement EIP-7951 Precompile for secp256r1 Curve Support
+    * the precompile from [BEP-381](https://github.com/bnb-chain/BEPs/blob/master/BEPs/BEP-381.md) is active on Anubis since genesis, now change the gas cost by following the raw specification in [EIP-7951](https://github.com/ethereum/EIPs/blob/master/EIPS/eip-7951.md)
+
+
+#### BEPs without hard fork
+
+* [BEP-648](https://github.com/bnb-chain/BEPs/blob/master/BEPs/BEP-648.md): Enhanced Fast Finality via In-Memory Voting Pool
+    * inherited from BSC, not part of Fusaka
+* [BEP-656](https://github.com/bnb-chain/BEPs/blob/master/BEPs/BEP-656.md): Implement EIP-7910: eth_config JSON-RPC Method
+    * Client teams MUST support this JSON-RPC method by the activation of Osaka/Mendel network upgrade.
+
+#### Rejected EIPs defined in [Fusaka](https://github.com/ethereum/EIPs/blob/master/EIPS/eip-7607.md)
+
+* [EIP-7642](https://github.com/ethereum/EIPs/blob/master/EIPS/eip-7642.md): eth/69 - Drop pre-merge fields
+    * eth/69 is not supported in Anubis
+* [EIP-7594](https://github.com/ethereum/EIPs/blob/master/EIPS/eip-7594.md): PeerDAS - Peer Data Availability Sampling
+    * not need in Anubis
+* [EIP-7892](https://github.com/ethereum/EIPs/blob/master/EIPS/eip-7892.md): Blob Parameter Only Hardforks
+    * not need in Anubis
+* [EIP-7917](https://github.com/ethereum/EIPs/blob/master/EIPS/eip-7917.md): Deterministic proposer lookahead
+    * proposer in Anubis is already deterministic
+* [EIP-7918](https://github.com/ethereum/EIPs/blob/master/EIPS/eip-7918.md): Blob base fee bounded by execution cost
+    * base fee in Anubis is always 0
+* [EIP-7935](https://github.com/ethereum/EIPs/blob/master/EIPS/eip-7935.md): Set default gas limit to 60M
+    * not really need in Anubis
+
+## 3. Rationale
+
+This Meta AEP provides a global view of all changes included in the Osaka/Mendel network upgrade, as well as links to full specification.
+
+## 4. Security Considerations
+
+None.
+
+## 5. Copyright
+
+Copyright and related rights waived via [CC0](https://creativecommons.org/publicdomain/zero/1.0/).
