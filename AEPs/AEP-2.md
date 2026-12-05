@@ -1,7 +1,7 @@
 <pre>
   AEP: 2
   Title: Hardfork Meta-Osaka/Mendel
-  Status: Enabled
+  Status: Candidate
   Type: Information
   Created: 2026-11-20
   Description: BEPs included in the Osaka/Mendel Anubis network upgrade.
@@ -48,7 +48,7 @@ The Mendel network upgrade comprises a total of 9 BEPs. Out of the 13 EIPs intro
 * [BEP-657](https://github.com/bnb-chain/BEPs/blob/master/BEPs/BEP-657.md): Limit Blob Transaction Inclusion by Block Number
     * inherited from BSC, not part of Fusaka
 * [BEP-659](https://github.com/bnb-chain/BEPs/blob/master/BEPs/BEP-659.md): Implement EIP-7951 Precompile for secp256r1 Curve Support
-    * have implement by [BEP-381](https://github.com/bnb-chain/BEPs/blob/master/BEPs/BEP-381.md) in BSC Haber hard fork, now change the gas cost by following the raw specification in [EIP-7951](https://github.com/ethereum/EIPs/blob/master/EIPS/eip-7951.md)
+    * the precompile from [BEP-381](https://github.com/bnb-chain/BEPs/blob/master/BEPs/BEP-381.md) is active on Anubis since genesis, now change the gas cost by following the raw specification in [EIP-7951](https://github.com/ethereum/EIPs/blob/master/EIPS/eip-7951.md)
 
 
 #### BEPs without hard fork
