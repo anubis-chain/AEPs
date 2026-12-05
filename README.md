@@ -7,3 +7,4 @@ Here is the list of subjects of AEPs:
 | Number                     | Title                                          | Type      | Status  |
 |----------------------------|------------------------------------------------|-----------|---------|
 | [AEP-1](./AEPs/AEP-1.md)   | DAI as the Gas Token before the Aria Hardfork  | Standards | Enabled |
+| [AEP-2](./AEPs/AEP-2.md)   | Hardfork Meta-Osaka/Mendel                     | Information | Enabled |
